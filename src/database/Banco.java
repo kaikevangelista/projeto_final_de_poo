@@ -1,4 +1,3 @@
-
 package database;
 
 import java.sql.Connection;
@@ -14,7 +13,7 @@ public class Banco {
 
     public Banco() {
         try {
-            this.db = DriverManager.getConnection("jdbc:sqlite:sistema.db");
+            this.db = DriverManager.getConnection("jdbc:sqlite:database/sistema.db");
             this.statement = this.db.createStatement();
         } catch (SQLException e) {
             System.out.println("Erro ao conectar ao banco: " + e.getMessage());
