@@ -1,3 +1,5 @@
+package model;
+
 public class Exemplar {
   private int codigo, livroID;
   private boolean reservado = false;
