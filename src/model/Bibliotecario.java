@@ -1,10 +1,29 @@
+package model;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import database.*;
 
 public class Bibliotecario extends Usuario {
+  public Bibliotecario(final String nome, final String cpf, final String senha) {
+    super(nome, cpf, senha);
+  }
 
-    public Bibliotecario(String nome, String cpf, String senha) {
-        super(nome, cpf, senha, (short) 7, (short) 3);
-    }
+  public Bibliotecario(final int id, final String nome, final String cpf, final String senha) {
+    super(id, nome, cpf, senha);
+  }
+
+  @Override public boolean isManager() { return true; }
+
+  public static Bibliotecario buscarPorCPF(final Banco dtbs, final String cpf) throws SQLException {
+    final String query = String.format("SELECT * FROM bibliotecario WHERE cpf = '%s'", cpf);
+
+    final ResultSet rslt = dtbs.querySearch(query);
+
+    return (rslt != null) && rslt.next() ?
+    new Bibliotecario (rslt.getInt("id"), rslt.getString("nome"), rslt.getString("cpf"), rslt.getString("senha")) : null;
+  }
 
     public void cadastrarLivro() {
         System.out.println(getNome() + " cadastrou um livro");
