@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="https://assecom.ufersa.edu.br/wp-content/uploads/sites/24/2014/09/PNG-bras%C3%A3o-Ufersa.png" width="15%" height="auto">
-
-# Projeto Final de POO
-
-![Static Badge](https://img.shields.io/badge/Linguagem%20-%20white?style=plastic&label=Java%2025.0.5&labelColor=orange&color=white)
-![Static Badge](https://img.shields.io/badge/SGBD%20-%20white?style=plastic&logo=sqlite&logoColor=white&label=SQLite%203.47.1&labelColor=%23003B57&color=white)
+<img src="https://assecom.ufersa.edu.br/wp-content/uploads/sites/24/2014/09/PNG-bras%C3%A3o-Ufersa.png" width="10%" height="auto">
 
 **Universidade Federal Rural do Semi-Árido (UFERSA)**\
 **Programação Orientada a Objetos - PEX0130**
+
+# Projeto Final de POO
+
+![Static Badge](https://img.shields.io/badge/Linguagem%20-%20white?style=plastic&label=Java%2027.0.1.0.3&labelColor=orange&color=white)
+![Static Badge](https://img.shields.io/badge/SGBD%20-%20white?style=plastic&logo=sqlite&logoColor=white&label=SQLite%203.47.1&labelColor=%23003B57&color=white)
 
 </div>
 
