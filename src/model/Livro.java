@@ -1,89 +1,42 @@
-
-
-import java.util.Scanner;
+package model;
 
 public class Livro {
-    private String titulo;
-    private String autor;
-    private String isbn;
-    private Exemplar[] exemplares;
+  private static final int maxExemplares = 10;
 
-    public Livro(String titulo, String autor, String isbn) {
-        int maxExemplares = 10;
-        this.titulo = titulo;
-        this.autor = autor;
-        this.isbn = isbn;
-        this.exemplares = new Exemplar[maxExemplares];
-    }
+  private int id;
+  private Exemplar[] exemplares;
+  private String titulo, autor, isbn;
 
-    public String getTitulo() { return this.titulo; }
+  public Livro(final String titulo, final String autor, final String isbn) {
+    setISBN  (isbn);
+    setAutor (autor);
+    setTitulo(titulo);
 
-    public String getAutor() { return this.autor; }
+    exemplares = new Exemplar[maxExemplares];
+  }
 
-    public String getIsbn() { return this.isbn; }
+  public String getTitulo() { return titulo; }
+  public void   setTitulo(final String titulo) {
+    if (titulo == null || titulo.isBlank()) throw new IllegalArgumentException("Título inválido.");
 
-    public Exemplar[] getExemplares() { return this.exemplares; }
+    this.titulo = titulo;
+  }
 
-    public void adicionarExemplar(String codigo) {
-        int posicaoLivre = -1;
-        boolean repetido = false;
-        for (int i = 0; i < this.exemplares.length; i++) {
-            if (this.exemplares[i] == null) {
-                if (posicaoLivre == -1) {
-                    posicaoLivre = i;
-                }
-            } else if (this.exemplares[i].getCodigo().equals(codigo)) {
-                repetido = true;
-            }
-        }
-        if (codigo == null || codigo.equals("")) {
-            System.out.println("Codigo invalido");
-        } else if (repetido) {
-            System.out.println("Exemplar " + codigo + " ja existe em " + this.titulo);
-        } else if (posicaoLivre == -1) {
-            System.out.println(this.titulo + " nao tem espaco para novos exemplares");
-        } else {
-            this.exemplares[posicaoLivre] = new Exemplar(codigo);
-            System.out.println("Exemplar " + codigo + " adicionado a " + this.titulo);
-        }
-    }
+  public int getID() { return id; }
 
-    public void editarExemplar(String codigo) {
-        int posicao = -1;
-        for (int i = 0; i < this.exemplares.length; i++) {
-            if (this.exemplares[i] != null && this.exemplares[i].getCodigo().equals(codigo)) {
-                posicao = i;
-            }
-        }
-        if (posicao == -1) {
-            System.out.println("Exemplar " + codigo + " nao encontrado em " + this.titulo);
-        } else {
-            Scanner sc = new Scanner(System.in);
-            System.out.print("Novo codigo: ");
-            this.exemplares[posicao].setCodigo(sc.nextLine());
-            System.out.println("Exemplar editado: " + this.exemplares[posicao]);
-        }
-    }
+  public Exemplar[] getExemplares() { return exemplares; }
 
-    public void removerExemplar(String codigo) {
-        int posicao = -1;
-        for (int i = 0; i < this.exemplares.length; i++) {
-            if (this.exemplares[i] != null && this.exemplares[i].getCodigo().equals(codigo)) {
-                posicao = i;
-            }
-        }
-        if (posicao == -1) {
-            System.out.println("Exemplar " + codigo + " nao encontrado em " + this.titulo);
-        } else if (this.exemplares[posicao].getReservado()) {
-            System.out.println("Exemplar " + codigo + " esta indisponivel e nao pode ser removido");
-        } else {
-            this.exemplares[posicao] = null;
-            System.out.println("Exemplar " + codigo + " removido de " + this.titulo);
-        }
-    }
+  public String getAutor() { return autor; }
+  public void   setAutor(final String autor) {
+    if (autor == null || autor.isBlank()) throw new IllegalArgumentException("Autor inválido.");
 
-    @Override
-    public String toString() {
-        return this.titulo + " - " + this.autor + " | ISBN: " + this.isbn;
-    }
+    this.autor = autor;
+  }
+
+  public String getISBN() { return isbn; }
+  public void   setISBN(final String isbn) {
+    if (isbn == null || isbn.isBlank()) throw new IllegalArgumentException("ISBN inválido.");
+
+    this.isbn = isbn;
+  }
 }
