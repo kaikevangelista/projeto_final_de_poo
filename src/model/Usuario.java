@@ -1,138 +1,68 @@
-import java.util.Scanner;
+package model;
+
+import java.util.ArrayList;
+import java.sql.SQLException;
+
+import database.Banco;
 
 public abstract class Usuario {
-    private String nome;
-    private String cpf;
-    private String senha;
-    private Emprestimo[] historico;
-    private short prazoDias;
-    private short limiteEmprestimos;
+  protected static final int prazoDias = 14;
+  protected static final int limiteEmprestimos = 5;
+  
+  private int id;
+  private ArrayList<Emprestimo> historico = new ArrayList<Emprestimo>();
+  private String nome, cpf, senha;
 
-    public Usuario(String nome, String cpf, String senha, short prazoDias, short limiteEmprestimos) {
-        if (nome == null || nome.equals("")) {
-            System.out.println("Nome invalido");
-        } else {
-            this.nome = nome;
-        }
-        if (cpf == null || cpf.equals("")) {
-            System.out.println("CPF invalido");
-        } else {
-            this.cpf = cpf;
-        }
-        if (senha == null || senha.equals("")) {
-            System.out.println("Senha invalida");
-        } else {
-            this.senha = senha;
-        }
-        this.prazoDias = prazoDias;
-        this.limiteEmprestimos = limiteEmprestimos;
-        this.historico = new Emprestimo[limiteEmprestimos];
-    }
+  public Usuario(final String nome, final String cpf, final String senha) {
+    setCPF  (cpf);
+    setNome (nome);
+    setSenha(senha);
+  }
 
-    public String getNome() { return this.nome; }
+  public Usuario(final int id, final String nome, final String cpf, final String senha) {
+    this(nome, cpf, senha);
+    this.id = id;
+  }
 
-    public void setNome(String nome) {
-        if (nome == null || nome.equals("")) {
-            System.out.println("Nome invalido");
-        } else {
-            this.nome = nome;
-        }
-    }
+  public int getID() { return id; }
 
-    public String getCpf() { return this.cpf; }
+  public boolean isManager() { return false; }
 
-    public void setCpf(String cpf) {
-        if (cpf == null || cpf.equals("")) {
-            System.out.println("CPF invalido");
-        } else {
-            this.cpf = cpf;
-        }
-    }
+  public ArrayList<Emprestimo> getHistorico() { return historico; }
 
-    public String getSenha() { return this.senha; }
+  public void adicionarHistorico(final Emprestimo emprestimo) {
+    if (emprestimo == null) throw new IllegalArgumentException("Empréstimo inválido.");
 
-    public void setSenha(String senha) {
-        if (senha == null || senha.equals("")) {
-            System.out.println("Senha invalida");
-        } else {
-            this.senha = senha;
-        }
-    }
+    historico.add(emprestimo);
+  }
 
-    public void consultarHistorico() {
-        System.out.println("Historico de " + this.nome + ":");
-        int quantidade = 0;
-        for (int i = 0; i < this.historico.length; i++) {
-            if (this.historico[i] != null) {
-                System.out.println(this.historico[i]);
-                quantidade++;
-            }
-        }
-        if (quantidade == 0) {
-            System.out.println("Nenhum emprestimo registrado");
-        }
-    }
+  public String getNome() { return nome; }
+  public void   setNome(final String nome) {
+    if (nome == null || nome.isBlank()) throw new IllegalArgumentException("Nome inválido");
 
-    public void realizarEmprestimo(Livro livro) {
-        int abertos = 0;
-        int posicaoLivre = -1;
-        for (int i = 0; i < this.historico.length; i++) {
-            if (this.historico[i] != null) {
-                abertos++;
-            } else if (posicaoLivre == -1) {
-                posicaoLivre = i;
-            }
-        }
-        if (abertos >= getLimiteEmprestimos() || posicaoLivre == -1) {
-            System.out.println(this.nome + " atingiu o limite de emprestimos");
-        } else {
-            Exemplar[] exemplares = livro.getExemplares();
-            Exemplar disponivel = null;
-            for (int i = 0; i < exemplares.length; i++) {
-                if (disponivel == null && exemplares[i] != null && !exemplares[i].getReservado()) {
-                    disponivel = exemplares[i];
-                }
-            }
-            if (disponivel == null) {
-                System.out.println("Nenhum exemplar disponivel");
-            } else {
-                Scanner sc = new Scanner(System.in);
-                System.out.print("Data do emprestimo: ");
-                String data = sc.nextLine();
-                disponivel.setReservado(true);
-                this.historico[posicaoLivre] = new Emprestimo(posicaoLivre + 1, data, getPrazoDias() + " dias", disponivel);
-                System.out.println("Emprestimo realizado para " + this.nome);
-            }
-        }
-    }
+    this.nome = nome;
+  }
 
-    public void verificarEmprestimos() {
-        int quantidade = 0;
-        for (int i = 0; i < this.historico.length; i++) {
-            if (this.historico[i] != null) {
-                quantidade++;
-            }
-        }
-        System.out.println(this.nome + ": " + quantidade + " de " + getLimiteEmprestimos() + " emprestimos em aberto");
-    }
+  public String getCPF() { return cpf; }
+  public void   setCPF(final String cpf) {
+    if (cpf == null || cpf.isBlank()) throw new IllegalArgumentException("CPF inválido");
 
-    public void quitarEmprestimo(Emprestimo emprestimo) {
-        boolean encontrado = false;
-        for (int i = 0; i < this.historico.length; i++) {
-            if (emprestimo != null && this.historico[i] == emprestimo) {
-                this.historico[i].getExemplar().setReservado(false);
-                this.historico[i] = null;
-                encontrado = true;
-            }
-        }
-        if (encontrado) {
-            System.out.println("Emprestimo quitado por " + this.nome);
-        } else {
-            System.out.println("Emprestimo nao encontrado para " + this.nome);
-        }
-    }
+    this.cpf = cpf;
+  }
 
-    public short getLimiteEmprestimos() { return this.limiteEmprestimos; }
+  public String getSenha() { return senha; }
+  public void   setSenha(final String senha) {
+    if (senha == null || senha.isBlank()) throw new IllegalArgumentException("Senha inválida");
 
-    public short getPrazoDias() { return this.prazoDias; }
+    this.senha = senha;
+  }
+
+  public static Usuario autenticarUsuario(final Banco dtbs, final String cpf, final String senha) throws SQLException {
+    Usuario usuario = Aluno.buscarPorCPF(dtbs, cpf);
+
+    if (usuario == null) usuario = Professor.buscarPorCPF(dtbs, cpf);
+    if (usuario == null) usuario = Bibliotecario.buscarPorCPF(dtbs, cpf);
+
+    return (usuario != null) && usuario.getSenha().equals(senha) ? usuario : null;
+  }
 }
