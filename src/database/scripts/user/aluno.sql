@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS aluno (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT      NOT NULL,
+  cpf char(11)   NOT NULL,
+  senha     TEXT NOT NULL,
+  curso     TEXT NOT NULL,
+  matricula TEXT NOT NULL UNIQUE
+);

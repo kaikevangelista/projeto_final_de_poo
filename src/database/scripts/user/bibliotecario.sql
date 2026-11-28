@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS bibliotecario (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,  
+  nome  TEXT     NOT NULL,  
+  cpf   CHAR(11) NOT NULL,  
+  senha TEXT     NOT NULL
+);

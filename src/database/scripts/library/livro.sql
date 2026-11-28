@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS livro (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  autor TEXT           NOT NULL,
+  titulo TEXT          NOT NULL,
+  isbn CHAR(13) UNIQUE NOT NULL
+);
