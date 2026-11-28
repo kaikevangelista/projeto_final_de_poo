@@ -5,7 +5,7 @@
 # Projeto Final de POO
 
 ![Static Badge](https://img.shields.io/badge/Linguagem%20-%20white?style=plastic&label=Java%2025.0.5&labelColor=orange&color=white)
-![Static Badge](https://img.shields.io/badge/SGBD%20-%20white?style=plastic&logo=SQLite&label=SQLite&labelColor=%23003B57&color=white)
+![Static Badge](https://img.shields.io/badge/SGBD%20-%20white?style=plastic&logo=sqlite&logoColor=white&label=SQLite%203.47.1&labelColor=%23003B57&color=white)
 
 **Universidade Federal Rural do Semi-Árido (UFERSA)**\
 **Programação Orientada a Objetos - PEX0130**
@@ -18,7 +18,7 @@ Neste projeto final, cada grupo vai **implementar** em Java o sistema cujo plane
 
 ## Sistema de Biblioteca Universitária
 
-O controle manual de livros e empréstimos — fichas e planilhas — gera perdas, atrasos e filas. Exemplares desaparecem sem registro confiável de quem retirou, devoluções vencem sem aviso, multas ficam por conta da memória, ninguém sabe o que está na estante e filas se acumulam. Nesse sentido propomos, portanto, nesse trabalho a implementação, em linguagem de programação Java, de um **sistema de biblioteca universitária** atendendendo aos seguintes requisitos:
+O controle manual de livros e empréstimos gera perdas, atrasos e filas. Exemplares desaparecem sem registro confiável de quem retirou, devoluções vencem sem aviso, multas ficam por conta da memória, ninguém sabe o que está na estante e filas se acumulam. Nesse sentido propomos, portanto, nesse trabalho a implementação, em linguagem de programação Java, de um **sistema de biblioteca universitária** atendendendo aos seguintes requisitos:
 
 - **Diagrama de classes:** o sistema deve ser desenvolvido a partir do diagrama de
 classes elaborado pelo grupo no seminário.
