@@ -2,8 +2,6 @@ import view.*;
 import model.*;
 import database.Banco;
 
-/* java -classpath ".:../libs/sqlite-jdbc-3.47.1.0.jar"  App.java */
-
 public class App {
   public static void main(String[] args) {
     final Banco dtbs = new Banco();
