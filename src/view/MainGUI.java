@@ -16,7 +16,7 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
 import model.Usuario;
-import database.Banco;
+import database.Banco;import model.UsuarioManager.Tipo;
 
 public class MainGUI {
   private Banco banco;
@@ -78,33 +78,50 @@ public class MainGUI {
     geralPanel.add(historicoPanel);
 
     if (usuario.isManager()) {
+      final JButton cadastrarEmprestimoButton = new JButton("Cadastrar empréstimo de usuário");
+      cadastrarEmprestimoButton.addActionListener(event -> mostrarPanel(novaTela("Cadastrar empréstimo de usuário", GeneralMainGUI.cadastrarEmprestimoPanel(banco))));
+
       final JPanel cadastrarEmprestimoPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      cadastrarEmprestimoPanel.add(new JButton("Cadastrar empréstimo"));
+      cadastrarEmprestimoPanel.add(cadastrarEmprestimoButton);
       geralPanel.add(cadastrarEmprestimoPanel);
+
+      final JButton verificarEmprestimoButton = new JButton("Verificar empréstimos de usuário");
+      verificarEmprestimoButton.addActionListener(event -> mostrarPanel(novaTela("Verificar empréstimos de usuário", GeneralMainGUI.verificarEmprestimosUsuarioPanel(banco))));
+      final JPanel verificarEmprestimos = new JPanel(new FlowLayout(FlowLayout.CENTER));
+      verificarEmprestimos.add(verificarEmprestimoButton);
+      geralPanel.add(verificarEmprestimos);
 
       columnPanel.add(geralPanel);
       columnPanel.add(Box.createVerticalStrut(10));
 
 
-      final JPanel alunoManagerPanel = new JPanel();
+
+final JPanel alunoManagerPanel = new JPanel();
       alunoManagerPanel.setLayout(new BoxLayout(alunoManagerPanel, BoxLayout.Y_AXIS));
       alunoManagerPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.gray));
 
+      final JButton cadastrarAlunoButton = new JButton("Cadastrar novo aluno");
+      cadastrarAlunoButton.addActionListener(action -> mostrarPanel(
+        novaTela("Cadastrar Aluno", UsuarioMainGUI.cadastrarPanel(banco, Tipo.ALUNO))
+      ));
       final JPanel cadastrarAlunoPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      cadastrarAlunoPanel.add(new JButton("Cadastrar novo aluno"));
+      cadastrarAlunoPanel.add(cadastrarAlunoButton);
       alunoManagerPanel.add(cadastrarAlunoPanel);
 
+      final JButton editarAlunoButton = new JButton("Editar dados do aluno");
+      editarAlunoButton.addActionListener(action -> mostrarPanel(
+        novaTela("Editar Aluno", UsuarioMainGUI.editarPanel(banco, Tipo.ALUNO))
+      ));
       final JPanel editarAlunoPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      editarAlunoPanel.add(new JButton("Editar dados do aluno"));
-
+      editarAlunoPanel.add(editarAlunoButton);
       alunoManagerPanel.add(editarAlunoPanel);
 
-      final JPanel verificarEmprestimosAlunoPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      verificarEmprestimosAlunoPanel.add(new JButton("Verificar empréstimos do aluno"));
-      alunoManagerPanel.add(verificarEmprestimosAlunoPanel);
-
+      final JButton excluirAlunoButton = new JButton("Excluir dados do Aluno");
+      excluirAlunoButton.addActionListener(action -> mostrarPanel(
+        novaTela("Excluir Aluno", UsuarioMainGUI.excluirPanel(banco, Tipo.ALUNO))
+      ));
       final JPanel excluirAlunoPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      excluirAlunoPanel.add(new JButton("Excluir dados do Aluno"));
+      excluirAlunoPanel.add(excluirAlunoButton);
       alunoManagerPanel.add(excluirAlunoPanel);
 
       columnPanel.add(alunoManagerPanel);
@@ -116,20 +133,28 @@ public class MainGUI {
       professorManagerPanel.setLayout(new BoxLayout(professorManagerPanel, BoxLayout.Y_AXIS));
       professorManagerPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.gray));
 
+      final JButton cadastrarProfessorButton = new JButton("Cadastrar novo professor");
+      cadastrarProfessorButton.addActionListener(action -> mostrarPanel(
+        novaTela("Cadastrar Professor", UsuarioMainGUI.cadastrarPanel(banco, Tipo.PROFESSOR))
+      ));
       final JPanel cadastrarProfessorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      cadastrarProfessorPanel.add(new JButton("Cadastrar novo professor"));
+      cadastrarProfessorPanel.add(cadastrarProfessorButton);
       professorManagerPanel.add(cadastrarProfessorPanel);
 
+      final JButton editarProfessorButton = new JButton("Editar dados do professor");
+      editarProfessorButton.addActionListener(action -> mostrarPanel(
+        novaTela("Editar Professor", UsuarioMainGUI.editarPanel(banco, Tipo.PROFESSOR))
+      ));
       final JPanel editarProfessorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      editarProfessorPanel.add(new JButton("Editar dados do professor"));
+      editarProfessorPanel.add(editarProfessorButton);
       professorManagerPanel.add(editarProfessorPanel);
 
-      final JPanel verificarEmprestimosProfessorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      verificarEmprestimosProfessorPanel.add(new JButton("Verificar empréstimos do professor"));
-      professorManagerPanel.add(verificarEmprestimosProfessorPanel);
-
+      final JButton excluirProfessorButton = new JButton("Excluir dados do professor");
+      excluirProfessorButton.addActionListener(action -> mostrarPanel(
+        novaTela("Excluir Professor", UsuarioMainGUI.excluirPanel(banco, Tipo.PROFESSOR))
+      ));
       final JPanel excluirProfessorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      excluirProfessorPanel.add(new JButton("Excluir dados do professor"));
+      excluirProfessorPanel.add(excluirProfessorButton);
       professorManagerPanel.add(excluirProfessorPanel);
 
       columnPanel.add(professorManagerPanel);
@@ -141,21 +166,37 @@ public class MainGUI {
       livroManagerPanel.setLayout(new BoxLayout(livroManagerPanel, BoxLayout.Y_AXIS));
       livroManagerPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.gray));
 
+      final JButton cadastrarLivroButton = new JButton("Cadastrar novo livro");
+      cadastrarLivroButton.addActionListener(action -> mostrarPanel(
+        novaTela("Cadastrar Livro", LivroMainGUI.cadastrarPanel(banco))
+      ));
       final JPanel cadastrarLivroPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      cadastrarLivroPanel.add(new JButton("Cadastrar novo livro"));
+      cadastrarLivroPanel.add(cadastrarLivroButton);
       livroManagerPanel.add(cadastrarLivroPanel);
 
+      final JButton editarLivroButton = new JButton("Editar dados do livro");
+      editarLivroButton.addActionListener(action -> mostrarPanel(
+        novaTela("Editar Livro", LivroMainGUI.editarPanel(banco))
+      ));
       final JPanel editarLivroPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      editarLivroPanel.add(new JButton("Editar dados do livro"));
+      editarLivroPanel.add(editarLivroButton);
       livroManagerPanel.add(editarLivroPanel);
 
-      final JPanel exibirCatalogo = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      exibirCatalogo.add(new JButton("Exibir catálogo"));
-      livroManagerPanel.add(exibirCatalogo);
-
+      final JButton excluirLivroButton = new JButton("Excluir dados do livro");
+      excluirLivroButton.addActionListener(action -> mostrarPanel(
+        novaTela("Excluir Livro", LivroMainGUI.excluirPanel(banco))
+      ));
       final JPanel excluirLivroPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-      excluirLivroPanel.add(new JButton("Excluir dados do livro"));
+      excluirLivroPanel.add(excluirLivroButton);
       livroManagerPanel.add(excluirLivroPanel);
+
+      final JButton exibirCatalogoButton = new JButton("Exibir catálogo");
+      exibirCatalogoButton.addActionListener(action -> mostrarPanel(
+        novaTela("Catálogo de Livros", LivroMainGUI.catalogoPanel(banco))
+      ));
+      final JPanel exibirCatalogo = new JPanel(new FlowLayout(FlowLayout.CENTER));
+      exibirCatalogo.add(exibirCatalogoButton);
+      livroManagerPanel.add(exibirCatalogo);
 
       columnPanel.add(livroManagerPanel);
     } else {
